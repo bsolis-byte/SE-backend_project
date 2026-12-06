@@ -87,4 +87,4 @@ Send `Authorization: Bearer <access_token>` for protected routes.
 - Property ownership is checked before edits/deletes.
 - Rental request creation uses a database transaction and locks the property row while checking availability, reducing race conditions.
 - For production, add email verification, password reset, rate limiting, audit logs, image upload/storage, moderation/report endpoints, automated tests, and refresh-token
-rotation.
+rotation."# SE-backend_project" 
