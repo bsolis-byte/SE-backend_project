@@ -3,13 +3,13 @@ import { DatabaseService } from '../database/database.service';
 
 @Injectable()
 export class UsersService {
-  deleteUser(id: number) {
+  deleteUser(_id: number) {
     throw new Error('Method not implemented.');
   }
-  updateUser(id: number, body: any) {
+  updateUser(_id: number, _body: any) {
     throw new Error('Method not implemented.');
   }
-  createUser(name: string, email: string, password: string, arg3: string) {
+  createUser(_name: string, _email: string, _password: string, _arg3: string) {
     throw new Error('Method not implemented.');
   }
   constructor(private readonly db: DatabaseService) {}

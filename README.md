@@ -61,9 +61,9 @@ Send `Authorization: Bearer <access_token>` for protected routes.
 - Property Ranking / Sorting Algorithm      -	Arranges recommended properties according to their matching scores, from highest to lowest. If scores are equal, the lower rental price comes first.
 - Location Matching Technique	            -Supports matching properties with the tenant's preferred location. The exact location calculation method needs to be checked in the locations and matching service code.
 
-2. Security algorithms and techniques
+2. Security algorithms
 
-|    Algorithm / Technique	                |           Purpose
+|    Algorithm          	                |           Purpose
 |----------------------------------------------------------------------------------------------------------------------------------------------|
 -   bcrypt Password Hashing	                - Protects user passwords by converting them into secure hashes before saving them in the database.
 -   JWT Authentication	                    - Generates and verifies access tokens to identify logged-in users.
@@ -72,8 +72,9 @@ Send `Authorization: Bearer <access_token>` for protected routes.
 -   Input Validation	                    - Checks submitted information to make sure it follows the required format and rules.
 -   Ownership Verification	                - Checks whether a property belongs to the owner before allowing updates or deletion.
 
-3. Database algorithms and techniques
-|    Algorithm / Technique	                |      Purpose
+3. Database algorithms
+
+|    Algorithm                              |      Purpose
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 -	Database Transaction	                - Groups database operations so that they can succeed or fail together.
 -	Row-Level Locking	                    -Temporarily locks a property record while checking its availability and processing a rental request. This helps prevent conflicting requests.
