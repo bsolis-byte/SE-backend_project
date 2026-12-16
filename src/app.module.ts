@@ -9,7 +9,6 @@ import { PropertiesModule } from './properties/properties.module';
 import { RentalRequestsModule } from './rental-requests/rental-requests.module';
 import { FavoritesModule } from './favorites/favorites.module';
 import { MatchingModule } from './matching/matching.module';
-import { PreferencesModule } from './preferences/preferences.module';
 import { LocationsModule } from './locations/locations.module';
 import { PositionsModule } from './positions/positions.module';
 
@@ -27,7 +26,6 @@ import { PositionsModule } from './positions/positions.module';
     RentalRequestsModule,
     FavoritesModule,
     MatchingModule,
-    PreferencesModule,
     LocationsModule,
     PositionsModule,
   ],

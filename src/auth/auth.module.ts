@@ -1,33 +1,41 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-
 
 import { DatabaseModule } from '../database/database.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './jwt.strategy';
-
 
 @Module({
   imports: [
+    // Database connection
     DatabaseModule,
+
+    // Access environment variables
     ConfigModule,
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+
+    // JWT configuration
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
+
       useFactory: (configService: ConfigService) => ({
-        secret: configService.getOrThrow<string>('JWT_ACCESS_TOKEN_SECRET'),
+        // Must match the .env variable
+        secret: configService.getOrThrow<string>(
+          'JWT_ACCESS_TOKEN_SECRET',
+        ),
+
         signOptions: {
-          expiresIn: '7d',
+          expiresIn: '900s',
         },
       }),
     }),
   ],
+
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
-  exports: [AuthService, JwtModule, PassportModule],
+
+  providers: [AuthService],
+
+  exports: [AuthService, JwtModule],
 })
 export class AuthModule {}
